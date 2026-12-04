@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 PROMPTS_DIR  = Path(__file__).parent / "prompts"
-CRITIC_MODEL = "llama-3.3-70b-versatile"   # cheap fast model — critic doesn't need power
+CRITIC_MODEL = "openai/gpt-oss-120b"   # replacement for deprecated llama-3.3-70b-versatile
 
 # If both faithfulness AND completeness score >= this, we pass without re-retrieval
 PASS_THRESHOLD = 3
@@ -88,8 +88,9 @@ class AnswerCritic:
                 {"role": "user",   "content": user_msg},
             ],
             temperature=0.0,   # fully deterministic — critique must be consistent
-            max_tokens=150,
+            max_completion_tokens=512,
+            reasoning_effort="low",
         )
 
-        raw = response.choices[0].message.content.strip()
+        raw = (response.choices[0].message.content or "").strip()
         return _parse_critique(raw)

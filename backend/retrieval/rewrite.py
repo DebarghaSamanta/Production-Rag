@@ -9,7 +9,7 @@ class QueryRewriter:
     def __init__(self):
         # Initialize the Groq client using your configured API key
         self.client = Groq(api_key=GROQ_API_KEY)
-        self.model = "llama-3.1-8b-instant"
+        self.model = "openai/gpt-oss-20b"
 
     def generate_search_queries(self, raw_query: str) -> list[str]:
         """
@@ -38,11 +38,12 @@ class QueryRewriter:
                     {"role": "user", "content": f"Raw Query: {raw_query}"}
                 ],
                 temperature=0.2,  # Low temperature for deterministic, structured output
-                max_tokens=150
+                max_completion_tokens=512,
+                reasoning_effort="low",
             )
             
             # Extract content and split cleanly by lines
-            raw_output = response.choices[0].message.content.strip()
+            raw_output = (response.choices[0].message.content or "").strip()
             queries = [line.strip() for line in raw_output.split("\n") if line.strip()]
             
             # Strip out accidental LLM numbers or prefixes if they leak through

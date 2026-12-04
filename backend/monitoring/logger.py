@@ -75,7 +75,7 @@ def log_query(
                 top_rerank_score, prompt_version, latency_ms
             ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (
-            datetime.datetime.utcnow().isoformat(),
+            datetime.datetime.now(datetime.timezone.utc).isoformat(),
             query,
             answer,
             context_json,

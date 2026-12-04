@@ -1,6 +1,6 @@
 import os
 import re
-import pymupdf4llm
+import pymupdf
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from core.config import RAW_DATA_DIR
 
@@ -20,8 +20,9 @@ def extract_text_from_pdf(pdf_path: str) -> str:
     
     The output is a single Markdown string for the entire PDF.
     """
-    print(f"  [Extractor] Parsing with pymupdf4llm: {os.path.basename(pdf_path)}")
-    md_text = pymupdf4llm.to_markdown(pdf_path)
+    print(f"  [Extractor] Parsing with pymupdf: {os.path.basename(pdf_path)}")
+    with pymupdf.open(pdf_path) as doc:
+        md_text = doc.to_markdown()
     return md_text
 
 

@@ -164,8 +164,9 @@ if __name__ == "__main__":
 
     llm = ChatGroq(
         api_key=os.getenv("GROQ_API_KEY"),
-        model_name="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         temperature=0.0,
+        reasoning_effort="low",
     )
 
     run_manual_eval(

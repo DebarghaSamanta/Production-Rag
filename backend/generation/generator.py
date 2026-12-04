@@ -77,10 +77,10 @@ class AnswerGenerator:
                 {"role": "user",   "content": user_msg},
             ],
             temperature=0.1,   # near-deterministic for factual research answers
-            max_tokens=MAX_TOKENS,
+            max_completion_tokens=MAX_TOKENS,
         )
 
-        answer = response.choices[0].message.content.strip()
+        answer = (response.choices[0].message.content or "").strip()
 
         # Build citation map so the API response can return
         # which [number] maps to which real source
